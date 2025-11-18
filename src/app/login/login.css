@@ -1,0 +1,128 @@
+/* login.css — 淺色系 + 明顯邊框風格 */
+/* :root 設定變數失效，在元件端要用 :host 重新定義一次，:root 用於全域樣式。 */
+:host {
+  --bg-page: #f9f9fb;
+  --card-bg: #ffffff;
+  --border-color: #b0b5c1;       /* 明顯邊框色 */
+  --border-focus: #4a90e2;       /* 聚焦時邊框色 */
+  --btn-bg: #4a90e2;
+  --btn-bg-hover: #357ab8;
+  --btn-color: #ffffff;
+  --radius: 8px;
+  --transition-speed: 0.3s;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+/* 確保 form 裡的項目（label, input, button）做垂直堆疊且置中 */
+form {
+  background: var(--card-bg);
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+
+  display: flex;           /* 加上 flex */
+  flex-direction: column;  /* 垂直堆疊 */
+  align-items: center;     /* 將子項目置中 */
+}
+
+/* 若你希望 label 跟 input 寬度統一，可設定 input 寬度 */
+input[type="text"],
+input[type="password"] {
+  width: 100%;             /* 使輸入按整行寬度 */
+  /* 其他樣式如你已有…… */
+}
+
+/* 讓 button 也有置中與統一寬度 */
+button[type="submit"] {
+  width: 100%;
+  /* 其他你已有的樣式…… */
+}
+
+
+
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+form {
+  background: var(--card-bg);
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid var(--border-color);   /* 明顯邊框 */
+  border-radius: var(--radius);
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+}
+
+form > p {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  color: #333333;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #555555;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.2rem;
+  border: 2px solid var(--border-color);   /* 明顯邊框 */
+  border-radius: var(--radius);
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color var(--transition-speed);
+  background-color: #ffffff;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  color: var(--btn-color);
+  background-color: var(--btn-bg);
+  border: 2px solid var(--btn-bg);            /* 邊框與按鈕背景一致 */
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+button[type="submit"]:hover {
+  background-color: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* 響應式：螢幕較窄時稍微改內邊距 */
+@media (max-width: 480px) {
+  form {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}
